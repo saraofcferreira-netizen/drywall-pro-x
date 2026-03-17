@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DRYWALL PRO-X | V9</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #020617; --panel: #0f172a; --text: #f8fafc; --theme: #3b82f6; }
+        * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; transition: 0.3s; }
+        body { background: var(--bg); color: var(--text); margin: 0; padding-bottom: 40px; }
+        body.modo-forro { --theme: #3b82f6; } 
+        body.modo-parede { --theme: #f59e0b; } 
+        header { background: var(--panel); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--theme); }
+        .logo h1 { margin: 0; font-size: 14px; color: var(--theme); text-transform: uppercase; letter-spacing: 1px; }
+        .container { max-width: 500px; margin: auto; padding: 20px; }
+        .nav { display: flex; gap: 5px; margin-bottom: 20px; background: #1e293b; padding: 5px; border-radius: 12px; }
+        .nav-item { flex: 1; padding: 15px; border-radius: 10px; text-align: center; font-size: 10px; font-weight: 800; color: #94a3b8; cursor: pointer; }
+        .nav-item.active { background: var(--theme); color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .card { background: var(--panel); border-radius: 20px; padding: 20px; border: 1px solid #1e293b; margin-bottom: 15px; }
+        .tag { font-size: 10px; font-weight: 800; color: var(--theme); text-transform: uppercase; margin-bottom: 15px; display: block; }
+        .field { margin-bottom: 15px; }
+        .field label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 5px; font-weight: 700; }
+        .field input { width: 100%; background: #020617; border: 1px solid #1e293b; padding: 14px; border-radius: 12px; color: white; font-size: 16px; outline: none; }
+        .field input:focus { border-color: var(--theme); }
+        .extra-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .ex-card { background: #1e293b; padding: 15px; border-radius: 12px; border: 1px solid transparent; text-align: center; cursor: pointer; }
+        .ex-card.active { border-color: var(--theme); background: rgba(255,255,255,0.05); color: var(--theme); }
+        .btn-main { width: 100%; background: var(--theme); color: white; padding: 20px; border-radius: 15px; border: none; font-weight: 800; font-size: 14px; cursor: pointer; margin-top: 10px; }
+        #results { display: none; margin-top: 20px; animation: fadeIn 0.5s; }
+        .res-hero { background: #000; padding: 25px; border-radius: 20px; text-align: center; border: 1px solid var(--theme); }
+        .res-hero h2 { font-size: 32px; margin: 10px 0; color: white; }
+        .list-mat { background: rgba(255,255,255,0.03); border-radius: 15px; padding: 15px; font-size: 13px; line-height: 1.6; border: 1px dashed #334155; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="modo-forro">
+    <header>
+        <div class="logo"><h1>DRYWALL <b>PRO-X</b></h1></div>
+        <button onclick="toggleSide()" style="background:none; border:1px solid #334155; color:white; padding:8px 12px; border-radius:8px; font-size:10px;">CONFIG</button>
+    </header>
+    <div class="container">
+        <div class="nav">
+            <div class="nav-item active" id="tab-forro" onclick="changeTab('forro')">FORRO (TETO)</div>
+            <div class="nav-item" id="tab-parede" onclick="changeTab('parede')">PAREDE (DIV)</div>
+        </div>
+        <div class="card">
+            <span class="tag" id="label-servico">⚙️ Calculando: FORRO</span>
+            <div class="field"><label>Descrição</label><input type="text" id="projeto" placeholder="Ex: Sala"></div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div class="field"><label>Largura (m)</label><input type="number" id="v1" placeholder="0.00"></div>
+                <div class="field"><label id="txt-v2">Comprimento (m)</label><input type="number" id="v2" placeholder="0.00"></div>
+            </div>
+            <div id="extras-area">
+                <span class="tag" style="font-size: 9px;">✨ Acabamentos</span>
+                <div class="extra-grid">
+                    <div class="ex-card" id="ex_tab" onclick="toggleEx('tab')">TABICA</div>
+                    <div class="ex-card" id="ex_san" onclick="toggleEx('san')">SANCA</div>
+                </div>
+            </div>
+            <div id="parede-info" style="display:none; background:rgba(245, 158, 11, 0.1); padding:10px; border-radius:10px; font-size:11px; color:#f59e0b; border:1px solid #f59e0b;">
+                ⚠️ <b>Modo Parede:</b> Cálculo automático de chapa para os DOIS LADOS (Frente e Verso).
+            </div>
+            <button class="btn-main" onclick="calcular()">GERAR ORÇAMENTO</button>
+        </div>
+        <div id="results">
+            <div class="res-hero">
+                <h2 id="r_total">R$ 0,00</h2>
+                <div id="r_lucro" style="font-size:12px; color:var(--theme); font-weight:800;"></div>
+            </div>
+            <div class="card" style="margin-top:15px;">
+                <span class="tag">Materiais Estimados</span>
+                <div class="list-mat" id="r_lista"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="side" style="position:fixed; right:-100%; top:0; width:80%; height:100%; background:#0f172a; z-index:200; padding:25px; border-left:2px solid var(--theme); transition:0.4s; overflow-y:auto;">
+        <h3>Configurar Preços</h3>
+        <div class="field"><label>Lucro %</label><input type="number" id="c_mk" value="35"></div>
+        <div class="field"><label>Chapa ST R$</label><input type="number" id="c_placa" value="52"></div>
+        <div class="field"><label>Mão de Obra m² R$</label><input type="number" id="c_mo" value="40"></div>
+        <button class="btn-main" onclick="toggleSide()">SALVAR</button>
+    </div>
+
+    <script>
+        let svc = 'forro';
+        let extras = { tab: false, san: false };
+        function changeTab(t) {
+            svc = t;
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-'+t).classList.add('active');
+            document.body.className = 'modo-' + t;
+            if(t === 'parede') {
+                document.getElementById('label-servico').innerText = "⚙️ Calculando: PAREDE";
+                document.getElementById('extras-area').style.display = 'none';
+                document.getElementById('parede-info').style.display = 'block';
+                document.getElementById('txt-v2').innerText = "Altura (m)";
+            } else {
+                document.getElementById('label-servico').innerText = "⚙️ Calculando: FORRO";
+                document.getElementById('extras-area').style.display = 'block';
+                document.getElementById('parede-info').style.display = 'none';
+                document.getElementById('txt-v2').innerText = "Comprimento (m)";
+            }
+            document.getElementById('results').style.display = 'none';
+        }
+        function toggleEx(id) { extras[id] = !extras[id]; document.getElementById('ex_'+id).classList.toggle('active'); }
+        function toggleSide() { const s = document.getElementById('side'); s.style.right = s.style.right === '0px' ? '-100%' : '0px'; }
+        function calcular() {
+            const v1 = parseFloat(document.getElementById('v1').value) || 0;
+            const v2 = parseFloat(document.getElementById('v2').value) || 0;
+            if(v1 <= 0 || v2 <= 0) return alert("Insira as medidas!");
+            const area = v1 * v2;
+            const perim = (v1 + v2) * 2;
+            const mo_base = parseFloat(document.getElementById('c_mo').value);
+            const chapa_val = parseFloat(document.getElementById('c_placa').value);
+            const lucro_p = parseFloat(document.getElementById('c_mk').value) / 100;
+            let fatorPlaca = (svc === 'parede') ? 2.3 : 1.15;
+            let nPlacas = Math.ceil((area * fatorPlaca) / 2.88);
+            let custoMat = (nPlacas * chapa_val) + (area * 18);
+            let custoMO = area * mo_base;
+            if(svc === 'forro') {
+                if(extras.tab) { custoMat += (perim * 15); custoMO += (perim * 8); }
+                if(extras.san) { custoMat += (perim * 30); custoMO += (perim * 15); }
+            }
+            const totalCusto = custoMat + custoMO;
+            const precoVenda = totalCusto * (1 + lucro_p);
+            document.getElementById('r_total').innerText = precoVenda.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+            document.getElementById('r_lucro').innerText = "LUCRO ESTIMADO: " + (precoVenda - totalCusto).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+            document.getElementById('r_lista').innerHTML = `• <b>${nPlacas}</b> Chapas de Drywall<br>• Área Total: <b>${area.toFixed(2)}m²</b><br>• Serviço: <b>${svc.toUpperCase()}</b>`;
+            document.getElementById('results').style.display = 'block';
+            window.scrollTo({ top: 500, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
