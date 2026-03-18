@@ -3,133 +3,1291 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>DRYWALL PRO-X | V9</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <title>DRYWALL PRO-X | Gestão Profissional Completa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
     <style>
-        :root { --bg: #020617; --panel: #0f172a; --text: #f8fafc; --theme: #3b82f6; }
-        * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; transition: 0.3s; }
-        body { background: var(--bg); color: var(--text); margin: 0; padding-bottom: 40px; }
-        body.modo-forro { --theme: #3b82f6; } 
-        body.modo-parede { --theme: #f59e0b; } 
-        header { background: var(--panel); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--theme); }
-        .logo h1 { margin: 0; font-size: 14px; color: var(--theme); text-transform: uppercase; letter-spacing: 1px; }
-        .container { max-width: 500px; margin: auto; padding: 20px; }
-        .nav { display: flex; gap: 5px; margin-bottom: 20px; background: #1e293b; padding: 5px; border-radius: 12px; }
-        .nav-item { flex: 1; padding: 15px; border-radius: 10px; text-align: center; font-size: 10px; font-weight: 800; color: #94a3b8; cursor: pointer; }
-        .nav-item.active { background: var(--theme); color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
-        .card { background: var(--panel); border-radius: 20px; padding: 20px; border: 1px solid #1e293b; margin-bottom: 15px; }
-        .tag { font-size: 10px; font-weight: 800; color: var(--theme); text-transform: uppercase; margin-bottom: 15px; display: block; }
-        .field { margin-bottom: 15px; }
-        .field label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 5px; font-weight: 700; }
-        .field input { width: 100%; background: #020617; border: 1px solid #1e293b; padding: 14px; border-radius: 12px; color: white; font-size: 16px; outline: none; }
-        .field input:focus { border-color: var(--theme); }
-        .extra-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .ex-card { background: #1e293b; padding: 15px; border-radius: 12px; border: 1px solid transparent; text-align: center; cursor: pointer; }
-        .ex-card.active { border-color: var(--theme); background: rgba(255,255,255,0.05); color: var(--theme); }
-        .btn-main { width: 100%; background: var(--theme); color: white; padding: 20px; border-radius: 15px; border: none; font-weight: 800; font-size: 14px; cursor: pointer; margin-top: 10px; }
-        #results { display: none; margin-top: 20px; animation: fadeIn 0.5s; }
-        .res-hero { background: #000; padding: 25px; border-radius: 20px; text-align: center; border: 1px solid var(--theme); }
-        .res-hero h2 { font-size: 32px; margin: 10px 0; color: white; }
-        .list-mat { background: rgba(255,255,255,0.03); border-radius: 15px; padding: 15px; font-size: 13px; line-height: 1.6; border: 1px dashed #334155; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        :root {
+            --bg: #0f172a;
+            --bg-secondary: #1e293b;
+            --brand: #3b82f6;
+            --brand-dark: #1e40af;
+            --neon: #00d4ff;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --text: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --border: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg) 0%, #1a2332 100%);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo h1 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--neon);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--brand), var(--neon));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: white;
+            font-size: 18px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-header {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-header:hover {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: white;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            background: var(--bg-secondary);
+            padding: 8px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            flex-wrap: wrap;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            flex: 1;
+            min-width: 100px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: transparent;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .nav-tab.active {
+            background: var(--brand);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            margin: 0 0 4px 0;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border);
+            padding: 12px 14px;
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--brand);
+            background: rgba(59, 130, 246, 0.05);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-secondary);
+            border-color: var(--brand);
+            color: var(--brand);
+        }
+
+        .btn-small {
+            width: auto;
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .config-panel {
+            position: fixed;
+            right: -100%;
+            top: 0;
+            width: 85%;
+            max-width: 450px;
+            height: 100vh;
+            background: var(--bg-secondary);
+            z-index: 200;
+            transition: right 0.4s;
+            padding: 20px;
+            border-left: 2px solid var(--brand);
+            overflow-y: auto;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .config-panel.show {
+            right: 0;
+        }
+
+        .config-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .config-header h3 {
+            margin: 0;
+            font-size: 16px;
+            color: var(--text);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--brand);
+        }
+
+        .config-section {
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .config-section:last-child {
+            border-bottom: none;
+        }
+
+        .config-section-title {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--brand);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 150;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .overlay.show {
+            display: block;
+            opacity: 1;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.show {
+            display: block;
+        }
+
+        .shopping-list {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px dashed var(--border);
+        }
+
+        .shopping-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 12px;
+            padding: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            align-items: center;
+        }
+
+        .shopping-item:last-child {
+            border-bottom: none;
+        }
+
+        .shopping-item-name {
+            font-weight: 600;
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        .shopping-item-qty {
+            text-align: center;
+            font-weight: 700;
+            color: var(--brand);
+            font-size: 14px;
+        }
+
+        .shopping-item-unit {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .shopping-item-price {
+            text-align: right;
+            font-weight: 700;
+            color: var(--success);
+            font-size: 13px;
+        }
+
+        .proposal-header {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(0, 212, 255, 0.1));
+            padding: 28px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .proposal-header h2 {
+            font-size: 32px;
+            margin: 0 0 8px 0;
+            color: var(--success);
+            font-weight: 800;
+        }
+
+        .parede-item {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .parede-item:hover {
+            border-color: var(--brand);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .parede-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .parede-name {
+            font-weight: 700;
+            color: var(--text);
+            margin: 0;
+        }
+
+        .parede-area {
+            font-weight: 700;
+            color: var(--brand);
+            font-size: 14px;
+        }
+
+        .parede-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .parede-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 300;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 18px;
+            color: var(--text);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .summary-box {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid var(--success);
+            border-radius: 15px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .summary-label {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .summary-value {
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--brand);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .dashboard-card-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--brand);
+            margin: 12px 0;
+        }
+
+        .dashboard-card-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .chart-container {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Estilo da Visualização Técnica */
+        .preview-canvas {
+            width: 100%;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 20px 16px;
+            }
+
+            .card {
+                padding: 16px;
+                border-radius: 16px;
+            }
+
+            .config-panel {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            .shopping-item {
+                grid-template-columns: 1fr;
+            }
+
+            .shopping-item-name {
+                font-weight: 600;
+                margin-bottom: 8px;
+            }
+
+            .shopping-item-qty,
+            .shopping-item-unit,
+            .shopping-item-price {
+                text-align: left;
+            }
+
+            .parede-actions {
+                flex-direction: column;
+            }
+
+            .parede-actions .btn-small {
+                width: 100%;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .config-panel,
+            .overlay,
+            .btn,
+            .nav-tabs,
+            header {
+                display: none !important;
+            }
+
+            .card {
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
     </style>
 </head>
-<body class="modo-forro">
+<body>
+
     <header>
-        <div class="logo"><h1>DRYWALL <b>PRO-X</b></h1></div>
-        <button onclick="toggleSide()" style="background:none; border:1px solid #334155; color:white; padding:8px 12px; border-radius:8px; font-size:10px;">CONFIG</button>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">◊</div>
+                <h1>Drywall Pro-X</h1>
+            </div>
+            <div class="header-actions">
+                <button class="btn-header" onclick="toggleConfig()">⚙️ Preços</button>
+            </div>
+        </div>
     </header>
-    <div class="container">
-        <div class="nav">
-            <div class="nav-item active" id="tab-forro" onclick="changeTab('forro')">FORRO (TETO)</div>
-            <div class="nav-item" id="tab-parede" onclick="changeTab('parede')">PAREDE (DIV)</div>
+
+    <div class="overlay" id="overlay" onclick="toggleConfig()"></div>
+
+    <div class="config-panel" id="configPanel">
+        <div class="config-header">
+            <h3>Configurar Preços</h3>
+            <button class="close-btn" onclick="toggleConfig()">✕</button>
         </div>
-        <div class="card">
-            <span class="tag" id="label-servico">⚙️ Calculando: FORRO</span>
-            <div class="field"><label>Descrição</label><input type="text" id="projeto" placeholder="Ex: Sala"></div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                <div class="field"><label>Largura (m)</label><input type="number" id="v1" placeholder="0.00"></div>
-                <div class="field"><label id="txt-v2">Comprimento (m)</label><input type="number" id="v2" placeholder="0.00"></div>
+
+        <div class="config-section">
+            <div class="config-section-title">📦 Placas e Estrutura</div>
+            <div class="field">
+                <label>Placa Gesso ST 1200x1800mm (R$)</label>
+                <input type="number" id="c_placa" value="36.90" step="0.01">
             </div>
-            <div id="extras-area">
-                <span class="tag" style="font-size: 9px;">✨ Acabamentos</span>
-                <div class="extra-grid">
-                    <div class="ex-card" id="ex_tab" onclick="toggleEx('tab')">TABICA</div>
-                    <div class="ex-card" id="ex_san" onclick="toggleEx('san')">SANCA</div>
-                </div>
+            <div class="field">
+                <label>Perfil Montante 48 3m (R$)</label>
+                <input type="number" id="c_montante" value="15.99" step="0.01">
             </div>
-            <div id="parede-info" style="display:none; background:rgba(245, 158, 11, 0.1); padding:10px; border-radius:10px; font-size:11px; color:#f59e0b; border:1px solid #f59e0b;">
-                ⚠️ <b>Modo Parede:</b> Cálculo automático de chapa para os DOIS LADOS (Frente e Verso).
+            <div class="field">
+                <label>Perfil Guia 48 3m (R$)</label>
+                <input type="number" id="c_guia" value="14.50" step="0.01">
             </div>
-            <button class="btn-main" onclick="calcular()">GERAR ORÇAMENTO</button>
         </div>
-        <div id="results">
-            <div class="res-hero">
-                <h2 id="r_total">R$ 0,00</h2>
-                <div id="r_lucro" style="font-size:12px; color:var(--theme); font-weight:800;"></div>
+
+        <div class="config-section">
+            <div class="config-section-title">🎨 Acabamento</div>
+            <div class="field">
+                <label>Massa Drywall Proform 25kg (R$)</label>
+                <input type="number" id="c_massa" value="68.90" step="0.01">
             </div>
-            <div class="card" style="margin-top:15px;">
-                <span class="tag">Materiais Estimados</span>
-                <div class="list-mat" id="r_lista"></div>
+            <div class="field">
+                <label>Fita Telada 50mm x 90m (R$)</label>
+                <input type="number" id="c_fita" value="18.90" step="0.01">
             </div>
+        </div>
+
+        <div class="config-section">
+            <div class="config-section-title">🔩 Parafusos</div>
+            <div class="field">
+                <label>Parafuso Agulha Caixa 1000un (R$)</label>
+                <input type="number" id="c_parafuso_agulha" value="35.90" step="0.01">
+            </div>
+            <div class="field">
+                <label>Parafuso P.B 13 por Cento (R$)</label>
+                <input type="number" id="c_parafuso_pb" value="7.00" step="0.01">
+            </div>
+            <div class="field">
+                <label>Parafuso com Bucha 6mm por Cento (R$)</label>
+                <input type="number" id="c_parafuso_bucha" value="19.99" step="0.01">
+            </div>
+        </div>
+
+        <div class="config-section">
+            <div class="config-section-title">👷 Mão de Obra</div>
+            <div class="field">
+                <label>Valor Mão de Obra Própria (m²)</label>
+                <input type="number" id="c_mo" value="40" step="0.01">
+            </div>
+            <div class="field">
+                <label>Valor Sanca (Metro Linear)</label>
+                <input type="number" id="c_sanca" value="25" step="0.01">
+            </div>
+            <div class="field">
+                <label>Valor Tabica (Metro Linear)</label>
+                <input type="number" id="c_tabica" value="20" step="0.01">
+            </div>
+        </div>
+
+        <div class="config-section">
+            <div class="config-section-title">💰 Custos Adicionais</div>
+            <div class="field">
+                <label>Gasolina/Deslocamento (R$)</label>
+                <input type="number" id="c_gas" value="60" step="0.01">
+            </div>
+            <div class="field">
+                <label>Margem de Lucro (%)</label>
+                <input type="number" id="c_mk" value="35" step="0.1">
+            </div>
+        </div>
+
+        <div class="config-section">
+            <div class="config-section-title">🏢 Dados da Empresa</div>
+            <div class="field">
+                <label>Nome da Empresa</label>
+                <input type="text" id="c_empresa" value="Sua Empresa" placeholder="Ex: Drywall Solutions">
+            </div>
+            <div class="field">
+                <label>CNPJ</label>
+                <input type="text" id="c_cnpj" value="00.000.000/0000-00" placeholder="00.000.000/0000-00">
+            </div>
+            <div class="field">
+                <label>Telefone</label>
+                <input type="text" id="c_telefone" value="(62) 9 8152-5038" placeholder="(XX) 9 XXXX-XXXX">
+            </div>
+            <div class="field">
+                <label>Email</label>
+                <input type="email" id="c_email" value="contato@empresa.com.br" placeholder="seu@email.com">
+            </div>
+            <div class="field">
+                <label>Endereço</label>
+                <input type="text" id="c_endereco" value="Sua Cidade - GO" placeholder="Rua, Número - Cidade">
+            </div>
+        </div>
+
+        <button class="btn btn-success" onclick="salvarConfig()">💾 Salvar Configurações</button>
+    </div>
+
+    <div class="modal" id="vaos-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Gerenciar Vãos</h3>
+                <button class="close-btn" onclick="fecharVaosModal()">✕</button>
+            </div>
+            <div id="vaos-modal-content"></div>
+            <button class="btn btn-primary" onclick="fecharVaosModal()" style="margin-top: 16px;">✓ Concluído</button>
         </div>
     </div>
 
-    <div id="side" style="position:fixed; right:-100%; top:0; width:80%; height:100%; background:#0f172a; z-index:200; padding:25px; border-left:2px solid var(--theme); transition:0.4s; overflow-y:auto;">
-        <h3>Configurar Preços</h3>
-        <div class="field"><label>Lucro %</label><input type="number" id="c_mk" value="35"></div>
-        <div class="field"><label>Chapa ST R$</label><input type="number" id="c_placa" value="52"></div>
-        <div class="field"><label>Mão de Obra m² R$</label><input type="number" id="c_mo" value="40"></div>
-        <button class="btn-main" onclick="toggleSide()">SALVAR</button>
+    <div class="container">
+        <div class="nav-tabs">
+            <button class="nav-tab active" id="tab-calc" onclick="changeTab('calc')">📊 Calculadora</button>
+            <button class="nav-tab" id="tab-dashboard" onclick="changeTab('dashboard')">📈 Dashboard</button>
+            <button class="nav-tab" id="tab-history" onclick="changeTab('history')">📋 Histórico</button>
+        </div>
+
+        <div id="calc-section" class="section show">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Novo Orçamento</h2>
+                    <p class="card-subtitle">Preencha os dados do projeto</p>
+                </div>
+
+                <div class="field">
+                    <label>Nome do Projeto/Ambiente</label>
+                    <input type="text" id="projeto" placeholder="Ex: Reforma Sala">
+                </div>
+
+                <div class="field">
+                    <label>Observações (Opcional)</label>
+                    <textarea id="notas" placeholder="Ex: Cliente solicitou acabamento especial..."></textarea>
+                </div>
+
+                <div style="background: rgba(59, 130, 246, 0.05); border-radius: 15px; padding: 16px; border: 1px solid var(--border); margin-bottom: 20px;">
+                    <h4 style="margin: 0 0 16px 0; color: var(--text); font-size: 14px;">📐 Paredes e Vãos (Desconto Automático)</h4>
+                    <div id="paredes-list" style="margin-bottom: 16px;"></div>
+                    <button class="btn btn-secondary" onclick="adicionarParede()" style="margin-bottom: 12px;">➕ Adicionar Parede</button>
+                </div>
+
+                <div style="background: rgba(16, 185, 129, 0.05); border-radius: 15px; padding: 16px; border: 1px solid var(--border); margin-bottom: 20px;">
+                    <h4 style="margin: 0 0 16px 0; color: var(--text); font-size: 14px;">🎨 Acabamentos</h4>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label>Tipo de Acabamento</label>
+                            <select id="tipo-acabamento">
+                                <option value="none">Nenhum</option>
+                                <option value="sanca">Sanca (Curva)</option>
+                                <option value="tabica">Tabica (Reta)</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Metros Lineares</label>
+                            <input type="number" id="metros-acabamento" value="0" step="0.1" min="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: rgba(245, 158, 11, 0.05); border-radius: 15px; padding: 16px; border: 1px solid var(--border); margin-bottom: 20px;">
+                    <h4 style="margin: 0 0 16px 0; color: var(--text); font-size: 14px;">🎨 Pintura</h4>
+                    <div class="grid-3">
+                        <div class="field">
+                            <label>Tipo de Pintura</label>
+                            <select id="tipo-pintura">
+                                <option value="none">Nenhuma</option>
+                                <option value="latex">Látex (Parede)</option>
+                                <option value="acrilica">Acrílica (Premium)</option>
+                                <option value="pva">PVA (Econômica)</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Demãos</label>
+                            <select id="demao-pintura">
+                                <option value="1">1 Demão</option>
+                                <option value="2" selected>2 Demãos</option>
+                                <option value="3">3 Demãos</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>Preço Pintura (m²)</label>
+                            <input type="number" id="preco-pintura" value="8" step="0.01" min="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-box" id="resumo-paredes" style="display: none;">
+                    <h4 style="margin: 0 0 12px 0; color: var(--success); font-size: 12px; text-transform: uppercase; font-weight: 800;">📊 Resumo das Paredes</h4>
+                    <div class="summary-item"><div class="summary-label">Total de Paredes</div><div class="summary-value" id="total-paredes">0</div></div>
+                    <div class="summary-item"><div class="summary-label">Área Bruta</div><div class="summary-value" id="area-total">0 m²</div></div>
+                    <div class="summary-item"><div class="summary-label">Total Vãos</div><div class="summary-value" id="area-vaos">0 m²</div></div>
+                    <div class="summary-item" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 8px; margin-top: 8px;"><div class="summary-label">Área Líquida (Cálculo)</div><div class="summary-value" id="area-liquida">0 m²</div></div>
+                </div>
+
+                <button class="btn btn-primary" onclick="calcular()">🧮 Gerar Cálculo Completo</button>
+            </div>
+
+            <div id="results" style="display: none;">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📦 Lista de Insumos</h3>
+                        <p class="card-subtitle">Quantidades calculadas com desconto de vãos</p>
+                    </div>
+                    <div class="shopping-list" id="shopping-list"></div>
+                </div>
+
+                <div id="visualizacao-tecnica-container"></div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">💼 Proposta Comercial</h3>
+                    </div>
+                    <div class="proposal-header">
+                        <div style="font-size: 12px; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px;">💰 VALOR TOTAL ESTIMADO</div>
+                        <h2 id="r_total">R$ 0,00</h2>
+                    </div>
+                    <div id="proposal-details"></div>
+                </div>
+
+                <div class="grid-2">
+                    <button class="btn btn-success" onclick="enviarWAFornecedor()">💬 Fornecedor</button>
+                    <button class="btn btn-success" onclick="enviarWACliente()">💬 Cliente</button>
+                </div>
+                <div class="grid-2" style="margin-top: 12px;">
+                    <button class="btn btn-secondary" onclick="gerarPDF()">📄 Gerar PDF Profissional</button>
+                    <button class="btn btn-secondary" onclick="novoOrcamento()">➕ Novo Orçamento</button>
+                </div>
+                <button class="btn btn-secondary" onclick="salvarOrcamento()" style="margin-top: 12px;">💾 Salvar no Histórico</button>
+            </div>
+        </div>
+
+        <div id="dashboard-section" class="section">
+            <div class="dashboard-grid">
+                <div class="dashboard-card"><div class="dashboard-card-label">Orçamentos</div><div class="dashboard-card-value" id="dash_total_orc">0</div></div>
+                <div class="dashboard-card"><div class="dashboard-card-label">Faturamento</div><div class="dashboard-card-value" id="dash_faturamento">R$ 0</div></div>
+                <div class="dashboard-card"><div class="dashboard-card-label">Custo Total</div><div class="dashboard-card-value" id="dash_custo">R$ 0</div></div>
+                <div class="dashboard-card"><div class="dashboard-card-label">Lucro Líquido</div><div class="dashboard-card-value" id="dash_lucro">R$ 0</div></div>
+            </div>
+            <div class="grid-2">
+                <div class="chart-container"><h3>Orçamentos por Tipo</h3><canvas id="chartTipo"></canvas></div>
+                <div class="chart-container"><h3>Margem de Lucro</h3><canvas id="chartMargem"></canvas></div>
+            </div>
+            <div class="chart-container"><h3>Faturamento Mensal</h3><canvas id="chartFaturamento"></canvas></div>
+        </div>
+
+        <div id="history-section" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Histórico Salvo</h2>
+                    <input type="text" id="search-input" placeholder="🔍 Buscar orçamento..." onkeyup="filtrarHistorico()" style="margin-top: 15px;">
+                </div>
+                <div id="history-list"></div>
+            </div>
+        </div>
     </div>
 
     <script>
-        let svc = 'forro';
-        let extras = { tab: false, san: false };
-        function changeTab(t) {
-            svc = t;
-            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-            document.getElementById('tab-'+t).classList.add('active');
-            document.body.className = 'modo-' + t;
-            if(t === 'parede') {
-                document.getElementById('label-servico').innerText = "⚙️ Calculando: PAREDE";
-                document.getElementById('extras-area').style.display = 'none';
-                document.getElementById('parede-info').style.display = 'block';
-                document.getElementById('txt-v2').innerText = "Altura (m)";
-            } else {
-                document.getElementById('label-servico').innerText = "⚙️ Calculando: FORRO";
-                document.getElementById('extras-area').style.display = 'block';
-                document.getElementById('parede-info').style.display = 'none';
-                document.getElementById('txt-v2').innerText = "Comprimento (m)";
+        // ESTADO GLOBAL
+        let budgets = [];
+        let paredes = [];
+        let currentResult = null;
+        let charts = {};
+        let paredeSelecionada = null;
+
+        window.onload = function() { carregarDados(); renderizarParedes(); atualizarDashboard(); };
+
+        function carregarDados() {
+            const config = localStorage.getItem('drypro_config');
+            if (config) {
+                const data = JSON.parse(config);
+                document.getElementById('c_placa').value = data.placa;
+                document.getElementById('c_montante').value = data.montante;
+                document.getElementById('c_guia').value = data.guia;
+                document.getElementById('c_massa').value = data.massa;
+                document.getElementById('c_fita').value = data.fita;
+                document.getElementById('c_parafuso_agulha').value = data.parafuso_agulha;
+                document.getElementById('c_parafuso_pb').value = data.parafuso_pb;
+                document.getElementById('c_parafuso_bucha').value = data.parafuso_bucha;
+                document.getElementById('c_mo').value = data.mo;
+                document.getElementById('c_sanca').value = data.sanca || 25;
+                document.getElementById('c_tabica').value = data.tabica || 20;
+                document.getElementById('c_gas').value = data.gas;
+                document.getElementById('c_mk').value = data.mk;
+                document.getElementById('c_empresa').value = data.empresa;
+                document.getElementById('c_cnpj').value = data.cnpj;
+                document.getElementById('c_telefone').value = data.telefone;
+                document.getElementById('c_email').value = data.email;
+                document.getElementById('c_endereco').value = data.endereco;
             }
-            document.getElementById('results').style.display = 'none';
+            const savedBudgets = localStorage.getItem('drypro_budgets');
+            if (savedBudgets) { budgets = JSON.parse(savedBudgets); atualizarHistorico(); }
         }
-        function toggleEx(id) { extras[id] = !extras[id]; document.getElementById('ex_'+id).classList.toggle('active'); }
-        function toggleSide() { const s = document.getElementById('side'); s.style.right = s.style.right === '0px' ? '-100%' : '0px'; }
+
+        function salvarConfig() {
+            const config = {
+                placa: parseFloat(document.getElementById('c_placa').value),
+                montante: parseFloat(document.getElementById('c_montante').value),
+                guia: parseFloat(document.getElementById('c_guia').value),
+                massa: parseFloat(document.getElementById('c_massa').value),
+                fita: parseFloat(document.getElementById('c_fita').value),
+                parafuso_agulha: parseFloat(document.getElementById('c_parafuso_agulha').value),
+                parafuso_pb: parseFloat(document.getElementById('c_parafuso_pb').value),
+                parafuso_bucha: parseFloat(document.getElementById('c_parafuso_bucha').value),
+                mo: parseFloat(document.getElementById('c_mo').value),
+                sanca: parseFloat(document.getElementById('c_sanca').value),
+                tabica: parseFloat(document.getElementById('c_tabica').value),
+                gas: parseFloat(document.getElementById('c_gas').value),
+                mk: parseFloat(document.getElementById('c_mk').value),
+                empresa: document.getElementById('c_empresa').value,
+                cnpj: document.getElementById('c_cnpj').value,
+                telefone: document.getElementById('c_telefone').value,
+                email: document.getElementById('c_email').value,
+                endereco: document.getElementById('c_endereco').value
+            };
+            localStorage.setItem('drypro_config', JSON.stringify(config));
+            alert('✅ Configurações salvas!');
+            toggleConfig();
+        }
+
+        // GESTÃO DE PAREDES E VÃOS
+        function adicionarParede() {
+            const id = Date.now();
+            paredes.push({ id, largura: 3.0, altura: 2.7, vaos: [] });
+            renderizarParedes();
+        }
+
+        function removerParede(id) {
+            paredes = paredes.filter(p => p.id !== id);
+            renderizarParedes();
+        }
+
+        function atualizarParede(id, campo, valor) {
+            const parede = paredes.find(p => p.id === id);
+            if (parede) parede[campo] = parseFloat(valor);
+            atualizarResumoParedes();
+        }
+
+        function gerenciarVaos(id) {
+            paredeSelecionada = id;
+            const parede = paredes.find(p => p.id === id);
+            const modal = document.getElementById('vaos-modal');
+            const content = document.getElementById('vaos-modal-content');
+            
+            content.innerHTML = parede.vaos.map((v, idx) => `
+                <div style="background: rgba(0,0,0,0.1); padding: 10px; border-radius: 8px; margin-bottom: 10px;">
+                    <p style="margin:0 0 8px 0; font-size:12px;"><b>Vão #${idx+1}</b></p>
+                    <div class="grid-2">
+                        <div class="field"><label>Largura</label><input type="number" value="${v.largura}" onchange="atualizarVao(${idx}, 'largura', this.value)"></div>
+                        <div class="field"><label>Altura</label><input type="number" value="${v.altura}" onchange="atualizarVao(${idx}, 'altura', this.value)"></div>
+                    </div>
+                    <button class="btn btn-danger btn-small" onclick="removerVao(${idx})">Remover Vão</button>
+                </div>
+            `).join('') + `<button class="btn btn-secondary btn-small" onclick="adicionarVao()">➕ Novo Vão</button>`;
+            
+            modal.classList.add('show');
+        }
+
+        function adicionarVao() {
+            const parede = paredes.find(p => p.id === paredeSelecionada);
+            parede.vaos.push({ largura: 0.8, altura: 2.1 });
+            gerenciarVaos(paredeSelecionada);
+        }
+
+        function removerVao(idx) {
+            const parede = paredes.find(p => p.id === paredeSelecionada);
+            parede.vaos.splice(idx, 1);
+            gerenciarVaos(paredeSelecionada);
+        }
+
+        function atualizarVao(idx, campo, valor) {
+            const parede = paredes.find(p => p.id === paredeSelecionada);
+            parede.vaos[idx][campo] = parseFloat(valor);
+        }
+
+        function fecharVaosModal() {
+            document.getElementById('vaos-modal').classList.remove('show');
+            renderizarParedes();
+        }
+
+        function renderizarParedes() {
+            const list = document.getElementById('paredes-list');
+            list.innerHTML = paredes.map(p => {
+                const areaBruta = p.largura * p.altura;
+                const areaVaos = p.vaos.reduce((acc, v) => acc + (v.largura * v.altura), 0);
+                return `
+                    <div class="parede-item">
+                        <div class="parede-header"><h4 class="parede-name">📐 Parede (${p.largura}x${p.altura})</h4><span class="parede-area">${(areaBruta - areaVaos).toFixed(2)} m² Líquida</span></div>
+                        <div class="grid-2">
+                            <div class="field"><label>Largura (m)</label><input type="number" value="${p.largura}" oninput="atualizarParede(${p.id}, 'largura', this.value)"></div>
+                            <div class="field"><label>Altura (m)</label><input type="number" value="${p.altura}" oninput="atualizarParede(${p.id}, 'altura', this.value)"></div>
+                        </div>
+                        <div class="parede-actions">
+                            <button class="btn-small btn btn-secondary" onclick="gerenciarVaos(${p.id})">🚪 Vãos (${p.vaos.length})</button>
+                            <button class="btn-small btn btn-danger" onclick="removerParede(${p.id})">🗑️ Deletar</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            atualizarResumoParedes();
+        }
+
+        function atualizarResumoParedes() {
+            if (paredes.length === 0) { document.getElementById('resumo-paredes').style.display = 'none'; return; }
+            document.getElementById('resumo-paredes').style.display = 'block';
+            let totalBruta = 0, totalVaos = 0;
+            paredes.forEach(p => { totalBruta += p.largura * p.altura; p.vaos.forEach(v => totalVaos += v.largura * v.altura); });
+            document.getElementById('total-paredes').innerText = paredes.length;
+            document.getElementById('area-total').innerText = totalBruta.toFixed(2) + ' m²';
+            document.getElementById('area-vaos').innerText = totalVaos.toFixed(2) + ' m²';
+            document.getElementById('area-liquida').innerText = (totalBruta - totalVaos).toFixed(2) + ' m²';
+        }
+
+        // MOTOR DE CÁLCULO E PAGINAÇÃO
         function calcular() {
-            const v1 = parseFloat(document.getElementById('v1').value) || 0;
-            const v2 = parseFloat(document.getElementById('v2').value) || 0;
-            if(v1 <= 0 || v2 <= 0) return alert("Insira as medidas!");
-            const area = v1 * v2;
-            const perim = (v1 + v2) * 2;
-            const mo_base = parseFloat(document.getElementById('c_mo').value);
-            const chapa_val = parseFloat(document.getElementById('c_placa').value);
-            const lucro_p = parseFloat(document.getElementById('c_mk').value) / 100;
-            let fatorPlaca = (svc === 'parede') ? 2.3 : 1.15;
-            let nPlacas = Math.ceil((area * fatorPlaca) / 2.88);
-            let custoMat = (nPlacas * chapa_val) + (area * 18);
-            let custoMO = area * mo_base;
-            if(svc === 'forro') {
-                if(extras.tab) { custoMat += (perim * 15); custoMO += (perim * 8); }
-                if(extras.san) { custoMat += (perim * 30); custoMO += (perim * 15); }
-            }
-            const totalCusto = custoMat + custoMO;
-            const precoVenda = totalCusto * (1 + lucro_p);
-            document.getElementById('r_total').innerText = precoVenda.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-            document.getElementById('r_lucro').innerText = "LUCRO ESTIMADO: " + (precoVenda - totalCusto).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-            document.getElementById('r_lista').innerHTML = `• <b>${nPlacas}</b> Chapas de Drywall<br>• Área Total: <b>${area.toFixed(2)}m²</b><br>• Serviço: <b>${svc.toUpperCase()}</b>`;
+            if (paredes.length === 0) return alert('Adicione pelo menos uma parede!');
+            const cfg = JSON.parse(localStorage.getItem('drypro_config')) || { placa: 36.9, montante: 15.99, guia: 14.50, massa: 68.9, fita: 18.9, parafuso_agulha: 35.9, parafuso_pb: 7, parafuso_bucha: 19.99, mo: 40, sanca: 25, tabica: 20, gas: 60, mk: 35 };
+            
+            let areaLiqTotal = 0;
+            paredes.forEach(p => { areaLiqTotal += (p.largura * p.altura) - p.vaos.reduce((a, v) => a + (v.largura * v.altura), 0); });
+
+            // Insumos
+            const n_placas = Math.ceil(areaLiqTotal / 2.16); 
+            const n_guia = Math.ceil((areaLiqTotal * 1.5) / 3);
+            const n_montante = Math.ceil((areaLiqTotal * 2) / 3);
+            const n_massa = Math.ceil(areaLiqTotal / 15); 
+            const n_fita = Math.ceil(areaLiqTotal / 40);
+            const n_agulha = Math.ceil(areaLiqTotal / 50);
+            const n_pb = Math.ceil(areaLiqTotal / 5);
+            const n_bucha = Math.ceil(areaLiqTotal / 3);
+
+            const custoInsumos = (n_placas * cfg.placa) + (n_guia * cfg.guia) + (n_montante * cfg.montante) + (n_massa * cfg.massa) + (n_fita * cfg.fita) + (n_agulha * cfg.parafuso_agulha) + (n_pb * cfg.parafuso_pb) + (n_bucha * cfg.parafuso_bucha);
+            const custoMO = areaLiqTotal * cfg.mo;
+            const custoTotal = custoInsumos + custoMO + cfg.gas;
+            const precoFinal = custoTotal * (1 + (cfg.mk / 100));
+
+            currentResult = { projeto: document.getElementById('projeto').value || 'Projeto Sem Nome', area: areaLiqTotal, precoFinal, custoMat: custoInsumos, custoMO, custoGas: cfg.gas, lucro: precoFinal - custoTotal, data: new Date().toLocaleString(), id: Date.now() };
+
+            renderizarResultados(n_placas, n_guia, n_montante, n_massa, n_fita, n_agulha, n_pb, n_bucha, cfg);
+            desenharPaginacao();
+        }
+
+        function renderizarResultados(pl, gu, mo, ma, fi, ag, pb, bu, cfg) {
             document.getElementById('results').style.display = 'block';
-            window.scrollTo({ top: 500, behavior: 'smooth' });
+            document.getElementById('r_total').innerText = currentResult.precoFinal.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            
+            const list = document.getElementById('shopping-list');
+            list.innerHTML = `
+                <div class="shopping-item"><span class="shopping-item-name">Placas Gesso ST</span><span class="shopping-item-qty">${pl}</span><span class="shopping-item-unit">un</span><span class="shopping-item-price">${(pl * cfg.placa).toLocaleString('pt-BR', {style:'currency', currency:'BRL'})}</span></div>
+                <div class="shopping-item"><span class="shopping-item-name">Perfil Guia 48</span><span class="shopping-item-qty">${gu}</span><span class="shopping-item-unit">un</span><span class="shopping-item-price">${(gu * cfg.guia).toLocaleString('pt-BR', {style:'currency', currency:'BRL'})}</span></div>
+                <div class="shopping-item"><span class="shopping-item-name">Perfil Montante 48</span><span class="shopping-item-qty">${mo}</span><span class="shopping-item-unit">un</span><span class="shopping-item-price">${(mo * cfg.montante).toLocaleString('pt-BR', {style:'currency', currency:'BRL'})}</span></div>
+                <div class="shopping-item"><span class="shopping-item-name">Massa Proform</span><span class="shopping-item-qty">${ma}</span><span class="shopping-item-unit">cx</span><span class="shopping-item-price">${(ma * cfg.massa).toLocaleString('pt-BR', {style:'currency', currency:'BRL'})}</span></div>
+            `;
+            
+            document.getElementById('proposal-details').innerHTML = `
+                <div class="summary-item"><span class="summary-label">Mão de Obra</span><span class="summary-value">${currentResult.custoMO.toLocaleString('pt-BR', {style:'currency', currency:'BRL'})}</span></div>
+                <div class="summary-item"><span class="summary-label">Área Total Calculada</span><span class="summary-value">${currentResult.area.toFixed(2)} m²</span></div>
+            `;
+        }
+
+        function desenharPaginacao() {
+            const container = document.getElementById('visualizacao-tecnica-container');
+            container.innerHTML = '<h3>Visualização Técnica de Paginação</h3>';
+            
+            paredes.forEach((p, idx) => {
+                const canvasId = `canvas-parede-${idx}`;
+                container.innerHTML += `<div class="card"><p><b>Parede ${idx+1} (${p.largura}m x ${p.altura}m)</b></p><canvas id="${canvasId}" class="preview-canvas" height="250"></canvas></div>`;
+                
+                setTimeout(() => {
+                    const canvas = document.getElementById(canvasId);
+                    const ctx = canvas.getContext('2d');
+                    const escala = (canvas.width - 40) / p.largura;
+                    
+                    ctx.clearRect(0,0, canvas.width, canvas.height);
+                    ctx.strokeStyle = '#334155'; ctx.lineWidth = 2;
+                    ctx.strokeRect(20, 20, p.largura * escala, p.altura * escala);
+
+                    // Placas (1.20m x 1.80m vertical)
+                    ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 1;
+                    for(let x=0; x < p.largura; x += 1.2) {
+                        for(let y=0; y < p.altura; y += 1.8) {
+                            ctx.strokeRect(20 + (x * escala), 20 + (y * escala), Math.min(1.2, p.largura-x) * escala, Math.min(1.8, p.altura-y) * escala);
+                        }
+                    }
+
+                    // Vãos (Vermelho)
+                    ctx.fillStyle = 'rgba(239, 68, 68, 0.4)';
+                    p.vaos.forEach(v => {
+                        ctx.fillRect(20 + (0.5 * escala), 20 + ((p.altura - v.altura) * escala), v.largura * escala, v.altura * escala);
+                    });
+                }, 100);
+            });
+        }
+
+        // NAVEGAÇÃO E HISTÓRICO
+        function changeTab(tab) {
+            document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('show'));
+            document.getElementById(tab + '-section').classList.add('show');
+            if (tab === 'dashboard') setTimeout(atualizarDashboard, 100);
+        }
+
+        function salvarOrcamento() {
+            budgets.unshift(currentResult);
+            localStorage.setItem('drypro_budgets', JSON.stringify(budgets));
+            alert('✅ Orçamento salvo no histórico!');
+            atualizarHistorico();
+        }
+
+        function atualizarHistorico() {
+            const list = document.getElementById('history-list');
+            list.innerHTML = budgets.map(b => `
+                <div class="parede-item">
+                    <div class="parede-header"><h4 class="parede-name">${b.projeto}</h4><span style="color:var(--success); font-weight:800">${b.precoFinal.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</span></div>
+                    <p class="parede-meta">${b.area.toFixed(2)}m² • ${b.data}</p>
+                    <div class="parede-actions"><button class="btn btn-danger btn-small" onclick="deletarOrcamento(${b.id})">Deletar</button></div>
+                </div>
+            `).join('');
+        }
+
+        function deletarOrcamento(id) { budgets = budgets.filter(b => b.id !== id); localStorage.setItem('drypro_budgets', JSON.stringify(budgets)); atualizarHistorico(); }
+
+        // PDF
+        function gerarPDF() {
+            const opt = { margin: 1, filename: `${currentResult.projeto}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' } };
+            const element = document.createElement('div');
+            element.innerHTML = `<h1>${currentResult.projeto}</h1><p>Área: ${currentResult.area.toFixed(2)}m²</p><h3>Total: ${currentResult.precoFinal.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</h3>`;
+            html2pdf().set(opt).from(element).save();
+        }
+
+        function toggleConfig() { document.getElementById('configPanel').classList.toggle('show'); document.getElementById('overlay').classList.toggle('show'); }
+        function novoOrcamento() { location.reload(); }
+
+        // DASHBOARD
+        function atualizarDashboard() {
+            document.getElementById('dash_total_orc').innerText = budgets.length;
+            const fat = budgets.reduce((a, b) => a + b.precoFinal, 0);
+            const cus = budgets.reduce((a, b) => a + b.custoMat + b.custoMO, 0);
+            document.getElementById('dash_faturamento').innerText = fat.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+            document.getElementById('dash_custo').innerText = cus.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+            document.getElementById('dash_lucro').innerText = (fat - cus).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
         }
     </script>
 </body>
